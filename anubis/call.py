@@ -142,11 +142,13 @@ def display(cid):
     if not allow_view(call):
         return utils.error("You are not allowed to view the call.")
 
+    delete_obstacle = allow_delete(call) and get_delete_obstacle(call)
     kwargs = dict(
         am_owner=am_owner(call),
         am_reviewer=am_reviewer(call),
         allow_edit=allow_edit(call),
-        allow_delete=allow_delete(call),
+        allow_delete=allow_delete(call) and not delete_obstacle,
+        delete_obstacle=delete_obstacle,
         allow_change_access=allow_change_access(call),
         allow_create_proposal=anubis.proposal.allow_create(call),
         allow_view_details=allow_view_details(call),
@@ -219,6 +221,11 @@ def edit(cid):
     elif utils.http_DELETE():
         if not allow_delete(call):
             return utils.error("You are not allowed to delete the call.")
+        obstacle = get_delete_obstacle(call)
+        if obstacle:
+            return utils.error(
+                obstacle, flask.url_for("call.display", cid=call["identifier"])
+            )
         anubis.database.delete(call)
         utils.flash_message(f"Deleted call {call['identifier']}:{call['title']}.")
         return flask.redirect(
@@ -1191,12 +1198,37 @@ def allow_identifier_edit(call):
 
 
 def allow_delete(call):
-    "Allow the admin or call owner to delete a call if it has no proposals."
-    if not (flask.g.am_admin or am_owner(call)):
-        return False
-    if anubis.database.get_count(VIEW_PROPOSALS, KEY_CALL, call["identifier"]) == 0:
+    """Allow the admin or call owner to delete a call.
+    Documents that still refer to the call are checked by get_delete_obstacle.
+    """
+    if flask.g.am_admin or am_owner(call):
         return True
     return False
+
+
+def get_delete_obstacle(call):
+    "Return a message saying what must be deleted before the call, or None."
+    if anubis.database.get_count("grants", "call", call["identifier"]):
+        return (
+            "This call has grant dossiers. Delete them, then its proposals,"
+            " before deleting the call. Only an admin can delete grant dossiers."
+        )
+    if anubis.database.get_count("proposals", "call", call["identifier"]):
+        return (
+            "This call has proposals. Delete them before deleting the call."
+            " Their reviews and decisions are deleted with them."
+        )
+    if anubis.database.get_count("reviews", "call", call["identifier"]):
+        return (
+            "This call still has reviews that belong to no proposal."
+            " They must be removed before the call can be deleted."
+        )
+    if anubis.database.get_count("decisions", "call", call["identifier"]):
+        return (
+            "This call still has decisions that belong to no proposal."
+            " They must be removed before the call can be deleted."
+        )
+    return None
 
 
 def allow_change_access(call):

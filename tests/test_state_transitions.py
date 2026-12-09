@@ -163,3 +163,28 @@ def test_deletion_of_call_with_proposals(settings, browser, transition_call):
 
     page.goto(f"{base}/call/{transition_call}")
     expect(page.get_by_role("button", name="Delete")).not_to_be_visible()
+    expect(page.get_by_text("This call has proposals.")).to_be_visible()
+
+
+def test_proposal_with_grant_not_deletable(settings, admin_page, populated_call):
+    "Admin cannot delete a proposal that has a grant dossier, and is told why."
+    base = settings["BASE_URL"]
+    admin_page.goto(f"{base}/proposal/{populated_call['proposal']}")
+    expect(admin_page.get_by_role("button", name="Delete", exact=True)).not_to_be_visible()
+    expect(admin_page.get_by_text("This proposal has a grant dossier.")).to_be_visible()
+
+
+def test_call_with_grant_not_deletable(settings, admin_page, populated_call):
+    "Admin cannot delete a call that has grant dossiers, and is told to delete them first."
+    base = settings["BASE_URL"]
+    admin_page.goto(f"{base}/call/{populated_call['call']}")
+    expect(admin_page.get_by_role("button", name="Delete", exact=True)).not_to_be_visible()
+    expect(admin_page.get_by_text("This call has grant dossiers.")).to_be_visible()
+
+
+def test_user_with_grant_not_deletable(settings, admin_page, populated_call):
+    "Admin cannot delete the account of a grant receiver, and is told why."
+    base = settings["BASE_URL"]
+    admin_page.goto(f"{base}/user/display/{settings['USER_USERNAME']}")
+    expect(admin_page.get_by_role("button", name="Delete", exact=True)).not_to_be_visible()
+    expect(admin_page.get_by_text("is the receiver of grant dossiers")).to_be_visible()
