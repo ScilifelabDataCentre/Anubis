@@ -258,6 +258,7 @@ def display(username):
     user_grants_count = anubis.database.get_count(
         "grants", "user", user["username"]
     ) + anubis.database.get_count("grants", "access", user["username"])
+    delete_obstacle = allow_delete(user) and get_delete_obstacle(user)
     return flask.render_template(
         "user/display.html",
         user=user,
@@ -278,7 +279,8 @@ def display(username):
         user_grants_count=user_grants_count,
         allow_enable_disable=allow_enable_disable(user),
         allow_edit=allow_edit(user),
-        allow_delete=allow_delete(user),
+        allow_delete=allow_delete(user) and not delete_obstacle,
+        delete_obstacle=delete_obstacle,
         data_policy=flask.g.db["data_policy"],
     )
 
@@ -328,8 +330,13 @@ def edit(username):
     elif utils.http_DELETE():
         if not allow_delete(user):
             return utils.error(
-                "Cannot delete the user account; is admin or owns entities.",
+                "An admin account cannot be deleted.",
                 flask.url_for("user.display", username=username),
+            )
+        obstacle = get_delete_obstacle(user)
+        if obstacle:
+            return utils.error(
+                obstacle, flask.url_for("user.display", username=username)
             )
         anubis.database.delete(user)
         utils.flash_message(f"Deleted user {username}.")
@@ -779,19 +786,50 @@ def allow_edit(user):
 
 def allow_delete(user):
     """Can the the given user account be deleted?
-    Only when user is not admin, and has no proposals and no reviews,
-    and is not reviewer in any call.
+    Not if the user is admin. Documents that still refer to the user
+    are checked by get_delete_obstacle.
     Note that the user herself may be able to delete the account.
     """
     if user["role"] == constants.ADMIN:
         return False
-    if anubis.database.get_count("proposals", "user", user["username"]):
-        return False
-    if anubis.database.get_count("reviews", "reviewer", user["username"]):
-        return False
-    if anubis.database.get_count("calls", "reviewer", user["username"]):
-        return False
     return True
+
+
+def get_delete_obstacle(user):
+    "Return a message saying why the user account cannot be deleted, or None."
+    username = user["username"]
+    reasons = []
+    if anubis.database.get_count("proposals", "user", username):
+        reasons.append("owns proposals")
+    if anubis.database.get_count("reviews", "reviewer", username):
+        reasons.append("has reviews")
+    if anubis.database.get_count("calls", "reviewer", username):
+        reasons.append("is a reviewer in calls")
+    if anubis.database.get_count("calls", "owner", username):
+        reasons.append("owns calls")
+    if anubis.database.get_count("grants", "user", username):
+        reasons.append("is the receiver of grant dossiers")
+    access = [
+        label
+        for designname, label in [
+            ("calls", "calls"),
+            ("proposals", "proposals"),
+            ("grants", "grant dossiers"),
+        ]
+        if anubis.database.get_count(designname, "access", username)
+    ]
+    if access:
+        if len(access) > 1:
+            access[-2:] = [f"{access[-2]} and {access[-1]}"]
+        reasons.append("has access to " + ", ".join(access))
+    if not reasons:
+        return None
+    if len(reasons) > 1:
+        reasons[-2:] = [f"{reasons[-2]} and {reasons[-1]}"]
+    return (
+        f"This account cannot be deleted since it {', '.join(reasons)}."
+        " Delete, transfer or remove these first."
+    )
 
 
 def allow_enable_disable(user):

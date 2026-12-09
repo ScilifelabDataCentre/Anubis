@@ -69,6 +69,7 @@ def display(pid):
         and call["privileges"].get("allow_submitter_view_decision")
     )
     grant = anubis.grant.get_grant_proposal(proposal["identifier"])
+    delete_obstacle = allow_delete(proposal) and get_delete_obstacle(proposal)
     return flask.render_template(
         "proposal/display.html",
         proposal=proposal,
@@ -83,7 +84,8 @@ def display(pid):
         ),
         email_lists=email_lists,
         allow_edit=allow_edit(proposal),
-        allow_delete=allow_delete(proposal),
+        allow_delete=allow_delete(proposal) and not delete_obstacle,
+        delete_obstacle=delete_obstacle,
         allow_submit=allow_submit(proposal),
         allow_transfer=allow_transfer(proposal),
         am_submitter=am_submitter,
@@ -195,11 +197,21 @@ def edit(pid):
     elif utils.http_DELETE():
         if not allow_delete(proposal):
             return utils.error("You are not allowed to delete this proposal.")
+        obstacle = get_delete_obstacle(proposal)
+        if obstacle:
+            return utils.error(
+                obstacle, flask.url_for("proposal.display", pid=proposal["identifier"])
+            )
         decision = anubis.decision.get_decision(proposal.get("decision"))
         if decision:
             anubis.database.delete(decision)
         reviews = anubis.database.get_docs(
             "reviews", "proposal", proposal["identifier"]
+        )
+        reviews.extend(
+            anubis.database.get_docs(
+                "reviews", "proposal_archived", proposal["identifier"]
+            )
         )
         for review in reviews:
             anubis.database.delete(review)
@@ -716,6 +728,17 @@ def allow_delete(proposal):
     if flask.g.current_user["username"] == proposal["user"]:
         return True
     return False
+
+
+def get_delete_obstacle(proposal):
+    "Return a message saying what must be deleted before the proposal, or None."
+    if anubis.database.get_count("grants", "proposal", proposal["identifier"]):
+        return (
+            "This proposal has a grant dossier. An admin must delete it before"
+            " the proposal can be deleted. A locked grant dossier must be"
+            " unlocked first."
+        )
+    return None
 
 
 def allow_submit(proposal):

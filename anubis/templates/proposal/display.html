@@ -251,6 +251,8 @@
       Delete</button>
   </form>
 </div>
+{% elif delete_obstacle %}
+<div class="mt-2 small text-muted">{{ delete_obstacle }}</div>
 {% endif %} {# if allow_delete #}
 
 {% endblock %} {# block actions #}
