@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.10.2](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.1...v2.10.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* Prevented deleting a call, proposal or account that other documents still refer to. ([#984](https://github.com/ScilifelabDataCentre/Anubis/issues/984)) ([e5e4c34](https://github.com/ScilifelabDataCentre/Anubis/commit/e5e4c34a79b59d13eafed77833aa75877d41c65f))
+* Updated soupsieve for security advisories. ([#973](https://github.com/ScilifelabDataCentre/Anubis/issues/973)) ([7589182](https://github.com/ScilifelabDataCentre/Anubis/commit/758918261ff3e99e290425d99f77ec72ddd501c6))
+
 ## [2.10.1](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.0...v2.10.1) (2026-11-11)
 
 
