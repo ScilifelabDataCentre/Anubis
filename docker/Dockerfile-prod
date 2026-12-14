@@ -1,9 +1,9 @@
-FROM python:3.12-alpine3.22
+FROM python:3.12-alpine3.25
 
 RUN apk update && apk upgrade
 
 COPY ./requirements.txt /requirements.txt
-RUN pip install -r /requirements.txt gunicorn
+RUN pip install -r /requirements.txt gunicorn && pip uninstall -y pip
 COPY ./anubis /code/anubis
 RUN mkdir /code/site
 
