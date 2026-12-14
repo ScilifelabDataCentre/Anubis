@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.10.3](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.2...v2.10.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* Pinned tzdata for python-dateutil 4.0 and removed six and pyee. ([#988](https://github.com/ScilifelabDataCentre/Anubis/issues/988)) ([d0b4f53](https://github.com/ScilifelabDataCentre/Anubis/commit/d0b4f53e5ee5615b8e7d68fc0397d0c61d52daca))
+* Removed pip from the prod image and moved it to Alpine 3.25. ([#987](https://github.com/ScilifelabDataCentre/Anubis/issues/987)) ([957df00](https://github.com/ScilifelabDataCentre/Anubis/commit/957df00f5421babdc33cc7514f6cf5c9e75767be))
+
 ## [2.10.2](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.1...v2.10.2) (2026-12-09)
 
 
