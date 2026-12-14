@@ -276,6 +276,8 @@ User {{ user['username'] }}
       Delete</button>
   </form>
 </div>
+{% elif delete_obstacle %}
+<div class="mt-4 small text-muted">{{ delete_obstacle }}</div>
 {% endif %} {# if allow_delete #}
 
 {% endblock %} {# block actions #}

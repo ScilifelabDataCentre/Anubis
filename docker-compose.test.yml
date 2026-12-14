@@ -2,7 +2,7 @@
 
 services: 
   couchdb:
-    image: couchdb:3.5.2
+    image: couchdb:3.5.3
     environment:
       COUCHDB_USER: "admin"
       COUCHDB_PASSWORD: "admin"
@@ -12,7 +12,7 @@ services:
       retries: 5
     
   mailpit:
-    image: axllent/mailpit:v1.31
+    image: axllent/mailpit:v1.35
     ports:
       - "8025:8025"
 
