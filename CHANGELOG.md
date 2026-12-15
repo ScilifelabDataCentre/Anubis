@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.10.4](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.3...v2.10.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* Bumped marko to 2.2.6. ([#965](https://github.com/ScilifelabDataCentre/Anubis/issues/965)) ([3924ab5](https://github.com/ScilifelabDataCentre/Anubis/commit/3924ab508b04b08465f10253aff3889b19d44aca))
+* Bumped PyYAML to 6.0.5. ([#990](https://github.com/ScilifelabDataCentre/Anubis/issues/990)) ([213a3c3](https://github.com/ScilifelabDataCentre/Anubis/commit/213a3c3b43eddd6262a602bb2d7c92e5553f2aa3))
+
 ## [2.10.3](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.2...v2.10.3) (2026-12-14)
 
 
