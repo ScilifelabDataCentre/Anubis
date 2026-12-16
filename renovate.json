@@ -1,3 +1,88 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["helpers:pinGitHubActionDigests"],
+  "semanticCommits": "disabled",
+  "semanticCommitScope": null,
+  "commitMessageLowerCase": "never",
+  "automergeStrategy": "squash",
+  "minimumReleaseAge": "3 days",
+  "separateMinorPatch": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "commitMessageSuffix": ""
+  },
+  "packageRules": [
+    {
+      "description": "Titles follow the commit history, for example Bumped pytest to 9.2.1.",
+      "matchPackageNames": ["*"],
+      "commitMessageAction": "Bumped",
+      "commitMessageTopic": "{{{depName}}}",
+      "commitMessageExtra": "to {{{replace '^v' '' newVersion}}}."
+    },
+    {
+      "description": "Digest updates name the new digest.",
+      "matchUpdateTypes": ["digest"],
+      "commitMessageTopic": "{{{depName}}} digest",
+      "commitMessageExtra": "to {{{newDigestShort}}}."
+    },
+    {
+      "description": "Digest pins name the pinned digest.",
+      "matchUpdateTypes": ["pinDigest"],
+      "commitMessageAction": "Pinned",
+      "commitMessageExtra": "to {{{newDigestShort}}}."
+    },
+    {
+      "description": "Changes to the prod image get fix: so that release-please releases them. Semantic commits apply to the whole branch, so deps pinned in both requirements files keep the prefix.",
+      "matchFileNames": ["requirements.txt", "docker/Dockerfile-prod"],
+      "semanticCommits": "enabled",
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "The prod base image is pinned by digest. Docker Hub often gives no date for python tags, so those updates do not wait for one.",
+      "matchFileNames": ["docker/Dockerfile-prod"],
+      "pinDigests": true,
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "The e2e CouchDB stays on the 3.5 line. A newer line is a manual change, made together with prod.",
+      "matchFileNames": ["docker-compose.test.yml"],
+      "matchPackageNames": ["couchdb"],
+      "allowedVersions": "/^3\\.5\\./"
+    },
+    {
+      "description": "The prod base image stays on Python 3.12, which gets security fixes until after the sunset.",
+      "matchFileNames": ["docker/Dockerfile-prod"],
+      "matchPackageNames": ["python"],
+      "allowedVersions": "/^3\\.12-/"
+    },
+    {
+      "description": "Major updates are reviewed by hand, Flask-Mail included.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "The CouchDB driver is reviewed by hand.",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["/^couchdb2$/i"],
+      "automerge": false
+    },
+    {
+      "description": "The CouchDB image is reviewed by hand.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["couchdb"],
+      "automerge": false
+    },
+    {
+      "description": "Version changes of the Python base image are reviewed by hand.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["python"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "automerge": false
+    },
+    {
+      "description": "GitHub Actions updates are reviewed by hand. A compromised action can move its tags to a new commit, as tj-actions/changed-files did in 2025.",
+      "matchManagers": ["github-actions"],
+      "automerge": false
+    }
+  ]
 }
