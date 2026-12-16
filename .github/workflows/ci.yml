@@ -2,6 +2,9 @@ name: Linting, auditing and building
 
 on: push
 
+permissions:
+    contents: read
+
 jobs:
     Ruff-linting:
         runs-on: ubuntu-latest
