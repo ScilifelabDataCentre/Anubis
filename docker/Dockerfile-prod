@@ -3,7 +3,7 @@ FROM python:3.12-alpine3.25
 RUN apk update && apk upgrade
 
 COPY ./requirements.txt /requirements.txt
-RUN pip install -r /requirements.txt gunicorn && pip uninstall -y pip
+RUN pip install -r /requirements.txt && pip uninstall -y pip
 COPY ./anubis /code/anubis
 RUN mkdir /code/site
 
