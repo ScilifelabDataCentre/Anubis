@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.5](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.4...v2.10.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* Bumped urllib3 to 2.8.1. ([#994](https://github.com/ScilifelabDataCentre/Anubis/issues/994)) ([a65410b](https://github.com/ScilifelabDataCentre/Anubis/commit/a65410bd3dcd53862574de8ebd0289fbfea58b4f))
+
 ## [2.10.4](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.3...v2.10.4) (2026-12-15)
 
 
