@@ -5,7 +5,7 @@ import re
 import string
 import sys
 
-__version__ = "2.10.5"  # x-release-please-version
+__version__ = "2.10.6"  # x-release-please-version
 
 
 class Constants:

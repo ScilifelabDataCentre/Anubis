@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.10.6](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.5...v2.10.6) (2026-12-16)
+
+
+### Bug Fixes
+
+* Pinned gunicorn to 27.0.1. ([#996](https://github.com/ScilifelabDataCentre/Anubis/issues/996)) ([3e5d98f](https://github.com/ScilifelabDataCentre/Anubis/commit/3e5d98fa3a961eaf8f1f7a7a636bd6eff70e44f1))
+* Removed the unused pillow and PyYAML. ([#997](https://github.com/ScilifelabDataCentre/Anubis/issues/997)) ([17633b7](https://github.com/ScilifelabDataCentre/Anubis/commit/17633b78a54a52de90dbb42dd48b51abe6f88fbb))
+
 ## [2.10.5](https://github.com/ScilifelabDataCentre/Anubis/compare/v2.10.4...v2.10.5) (2026-12-16)
 
 
