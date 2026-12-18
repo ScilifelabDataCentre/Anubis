@@ -10,10 +10,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout repo
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
             - name: Lint check with ruff
-              uses: astral-sh/ruff-action@v4.1.0
+              uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
               with:
                 src: anubis/
     
@@ -21,9 +21,9 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout repo
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               
-            - uses: pypa/gh-action-pip-audit@v1.1.0
+            - uses: pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266 # v1.1.0
               with:
                   inputs: requirements.txt
 
@@ -32,10 +32,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout repo
-              uses: actions/checkout@v7
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
             - name: Build image (without pushing)
-              uses: docker/build-push-action@v7
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
               with:
                 file: docker/Dockerfile-prod
                 context: .
@@ -48,10 +48,10 @@ jobs:
                 security-events: write
             steps:
                 - name: Checkout repo
-                  uses: actions/checkout@v7
+                  uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
                 - name: Build image for scanning
-                  uses: docker/build-push-action@v7
+                  uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
                   with:
                     file: docker/Dockerfile-prod
                     context: .
@@ -79,7 +79,7 @@ jobs:
 
                 - name: Upload Trivy SARIF
                   if: always()
-                  uses: github/codeql-action/upload-sarif@v4
+                  uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
                   with:
                     sarif_file: trivy-results.sarif
                     category: trivy
