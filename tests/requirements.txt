@@ -18,7 +18,7 @@ lxml==6.2.1
 marko==2.2.6
 MarkupSafe==3.0.4
 packaging==26.4
-playwright==1.66.0
+playwright==1.66.1
 pluggy==1.7.0
 Pygments==2.21.0
 pytest==9.2.0
