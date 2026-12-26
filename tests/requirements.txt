@@ -20,7 +20,7 @@ MarkupSafe==3.0.4
 packaging==26.4
 playwright==1.66.0
 pluggy==1.7.0
-Pygments==2.21.0
+Pygments==2.21.1
 pytest==9.2.0
 pytest-base-url==2.1.0
 pytest-playwright==0.10.0
